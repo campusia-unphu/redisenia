@@ -544,6 +544,7 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
 <!-- 6 · ENTREGA -->
 <section class="screen" data-step="6">
   <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-download"/></svg></div><div><p class="sh-step" data-i18n="s.paso6">Paso 6 de 6</p><h2 data-i18n="s.entr.t">Envía tu ficha</h2><p class="sh-lede" data-i18n="s.entr.lede">Firma la ficha, descarga el paquete y envíalo al programa CampusIA UNPHU. Con él se construirá la app de tu asignatura.</p></div></header>
+  <div class="card"><h3 data-i18n="s.nunca.t">Lo que la app no debe hacer nunca</h3><div class="field"><label for="aNunca" data-i18n="s.nunca">La restricción que la convierte en herramienta para aprender</label><textarea id="aNunca" rows="3"></textarea><p class="help" data-i18n="s.nunca.help">Por ejemplo: no dar la solución hasta que el estudiante proponga la suya; no reescribir su trabajo; no revelar el diagnóstico antes de que lo plantee. Sin esta restricción la app sería un chatbot genérico, y la investigación muestra que eso puede empeorar el aprendizaje.</p></div></div>
   <div class="card"><h3 data-i18n="s.resp.t">Responsable de la asignatura</h3>
     <div class="grid3"><div class="field"><label for="aNombre" data-i18n="s.nombre">Nombre y apellidos</label><input type="text" id="aNombre" autocomplete="name"></div><div class="field"><label for="aCorreo" data-i18n="s.correo">Correo de la UNPHU</label><input type="text" id="aCorreo" autocomplete="email"></div><div class="field"><label for="aOrcid" data-i18n="s.orcid">ORCID (opcional)</label><input type="text" id="aOrcid" placeholder="0000-0000-0000-0000"></div></div>
     <p class="help" id="orcidInfo" role="status"></p>
@@ -1390,7 +1391,7 @@ const _T = {
   's.genficha': ['Generate the sheet', 'Gerar a ficha'],
   's.fic.t': ['Your redesign sheet', 'A sua ficha de redesenho'], 's.fic.lede': ['Decide each point: accept, change or discard. Only what you accept or change goes into the final sheet.', 'Decida cada ponto: aceitar, alterar ou descartar. Só o que aceitar ou alterar vai para a ficha final.'],
   's.entr.t': ['Send your sheet', 'Envie a sua ficha'], 's.entr.lede': ['Sign the sheet, download the package and send it to the CampusIA UNPHU programme. The app for your subject will be built from it.', 'Assine a ficha, descarregue o pacote e envie-o ao programa CampusIA UNPHU. Com ele será construída a aplicação da sua disciplina.'],
-  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['UNPHU e-mail', 'E-mail da UNPHU'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'], 's.coaut': ['Other co-author lecturers (optional)', 'Outros docentes coautores (opcional)'], 's.coaut.help': ['One per line: full name and, if they have one, their ORCID after a semicolon. The authors of the app will be you and the lecturers you write here, in this order.', 'Um por linha: nome completo e, se o tiver, o seu ORCID depois de um ponto e vírgula. Os autores da app serão você e os docentes que escrever aqui, por esta ordem.'],
+  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nunca.t': ['What the app must never do', 'O que a app nunca deve fazer'], 's.nunca': ['The restriction that turns it into a tool for learning', 'A restrição que a torna uma ferramenta para aprender'], 's.nunca.help': ['For example: do not give the solution until the student proposes their own; do not rewrite their work; do not reveal the diagnosis before they suggest it. Without this restriction the app would be a generic chatbot, and research shows that can worsen learning.', 'Por exemplo: não dar a solução até o estudante propor a sua; não reescrever o seu trabalho; não revelar o diagnóstico antes de ele o sugerir. Sem esta restrição a app seria um chatbot genérico, e a investigação mostra que isso pode piorar a aprendizagem.'], 'Escribe lo que la app no debe hacer nunca (al menos una frase).': ['Write what the app must never do (at least one sentence).', 'Escreva o que a app nunca deve fazer (pelo menos uma frase).'], 'Lo que la app no debe hacer nunca': ['What the app must never do', 'O que a app nunca deve fazer'], 'Restricción obligatoria fijada por el responsable: la app la cumple en todos sus modos, también en el tutor con IA y aunque el estudiante pida otra cosa.': ['Mandatory restriction set by the person in charge: the app complies with it in every mode, including the AI tutor and even if the student asks for something else.', 'Restrição obrigatória fixada pelo responsável: a app cumpre-a em todos os modos, também no tutor com IA e mesmo que o estudante peça outra coisa.'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['UNPHU e-mail', 'E-mail da UNPHU'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'], 's.coaut': ['Other co-author lecturers (optional)', 'Outros docentes coautores (opcional)'], 's.coaut.help': ['One per line: full name and, if they have one, their ORCID after a semicolon. The authors of the app will be you and the lecturers you write here, in this order.', 'Um por linha: nome completo e, se o tiver, o seu ORCID depois de um ponto e vírgula. Os autores da app serão você e os docentes que escrever aqui, por esta ordem.'],
   's.conf': ['I am in charge of this subject, I answered the questions myself and I have reviewed the sheet. I agree to be listed as a co-author of the app and to its publication under the MIT licence. The lecturers I add as co-authors have also agreed.', 'Sou responsável por esta disciplina, respondi eu às perguntas e revi a ficha. Aceito figurar como coautor da app e que seja publicada com licença MIT. Os docentes que adiciono como coautores também aceitaram.'],
   's.zip': ['Full package (ZIP)', 'Pacote completo (ZIP)'], 's.word': ['Sheet in Word', 'Ficha em Word'], 's.spec': ['Specification (.md)', 'Especificação (.md)'],
   's.zip.help': ['The package contains the sheet in Word, the specification for building the app, the sheet in JSON and the text of the guide.', 'O pacote contém a ficha em Word, a especificação para construir a aplicação, a ficha em JSON e o texto do guia.'],
@@ -2264,17 +2265,18 @@ $('ficOut').addEventListener('input', e => { if (!e.target.dataset.edit) return;
 
 /* ── pantalla 6: entrega ── */
 function pintaEntrega() {
-  const a = S.autor; $('aNombre').value = a.nombre; $('aCorreo').value = a.correo; $('aOrcid').value = a.orcid; $('aConf').checked = !!a.conf; $('aCoaut').value = a.coautores || '';
+  const a = S.autor; $('aNombre').value = a.nombre; $('aCorreo').value = a.correo; $('aOrcid').value = a.orcid; $('aConf').checked = !!a.conf; $('aCoaut').value = a.coautores || ''; $('aNunca').value = a.nunca || '';
   pintaOrcid(); pintaEnvio(); $('specPrev').textContent = S.ficha ? especificacion() : t('Aún no hay ficha.');
 }
 function pintaOrcid() { const o = S.autor.orcid.trim(); $('orcidInfo').textContent = !o ? '' : orcidOk(o) ? t('ORCID válido.') : t('El ORCID no es válido: revisa los 16 dígitos.'); }
-[['aNombre', 'nombre'], ['aCorreo', 'correo'], ['aOrcid', 'orcid'], ['aCoaut', 'coautores']].forEach(([id, k]) => $(id).addEventListener('input', e => { S.autor[k] = e.target.value; guarda(); if (k === 'orcid') pintaOrcid(); if (S.ficha) $('specPrev').textContent = especificacion(); }));
+[['aNombre', 'nombre'], ['aCorreo', 'correo'], ['aOrcid', 'orcid'], ['aCoaut', 'coautores'], ['aNunca', 'nunca']].forEach(([id, k]) => $(id).addEventListener('input', e => { S.autor[k] = e.target.value; guarda(); if (k === 'orcid') pintaOrcid(); if (S.ficha) $('specPrev').textContent = especificacion(); }));
 $('aConf').onchange = e => { S.autor.conf = e.target.checked; guarda(); };
 function listo() {
   if (!S.ficha) return t('Aún no hay ficha.');
   if (itemsFicha().some(({it}) => !it.dec)) return t('Decide todos los puntos de la ficha antes de enviarla.');
   if (wc(S.autor.nombre) < 2) return t('Escribe tu nombre y apellidos.');
   if (S.autor.orcid.trim() && !orcidOk(S.autor.orcid)) return t('El ORCID no es válido: revisa los 16 dígitos.');
+  if (wc(S.autor.nunca || '') < 4) return t('Escribe lo que la app no debe hacer nunca (al menos una frase).');
   { const mal = coautores().find(c => wc(c.nombre) < 2 || (c.orcid && !orcidOk(c.orcid))); if (mal) return t('Revisa los coautores: cada línea necesita nombre y apellidos y, si lo pones, un ORCID válido ({0}).', mal.nombre || '—'); }
   if (!S.autor.conf) return t('Marca la casilla de confirmación del responsable.');
   return true;
@@ -2314,6 +2316,11 @@ function especificacion() {
 
 ${t('Construye con la skill forja-app-builder, en modo asignatura, la app de la asignatura {0} {1} ({2}, {3}, {4} ECTS) a partir de su guía docente (guia-docente.txt) y de esta ficha de rediseño del programa CampusIA UNPHU.', a.codigo, a.nombre, a.titulacion || t('no consta'), a.curso || t('no consta'), a.ects || t('no consta'))}
 
+## ${t('Lo que la app no debe hacer nunca')}
+${(S.autor.nunca || '').trim() || t('pendiente')}
+
+${t('Restricción obligatoria fijada por el responsable: la app la cumple en todos sus modos, también en el tutor con IA y aunque el estudiante pida otra cosa.')}
+
 ## ${t('Responsable y coautoría')}
 - ${S.autor.nombre || t('pendiente')}${S.autor.correo ? ', ' + S.autor.correo : ''} · ORCID ${orcidTxt()}
 ${coautores().map(c => `- ${t('Coautor')}: ${c.nombre} · ORCID ${c.orcid || t('pendiente')}\n`).join('')}- ${S.autor.conf ? t('Conformidad con la licencia MIT y con la coautoría: confirmada por el responsable.') : t('Conformidad con la licencia MIT: pendiente de confirmar.')}
@@ -2337,7 +2344,7 @@ ${S.ficha.pendiente.length ? S.ficha.pendiente.map(x => '- ' + x).join('\n') : '
 `;
 }
 const coautores = () => (S.autor.coautores || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [n, o = ''] = l.split(';').map(x => x.trim()); return {nombre: n, orcid: o.replace(/^https?:\/\/orcid\.org\//, '')}; });
-const fichaJson = () => JSON.stringify({formato: 'redisenia/1', app: APP_NAME, idioma: LANG, fecha: new Date().toISOString(), responsable: {...S.autor, coautores: coautores()}, asignatura: S.ext.asig, ra: S.ext.ra, evaluacion: S.ext.evaluacion,
+const fichaJson = () => JSON.stringify({formato: 'redisenia/1', app: APP_NAME, idioma: LANG, fecha: new Date().toISOString(), responsable: {...S.autor, coautores: coautores()}, restriccion: (S.autor.nunca || '').trim(), asignatura: S.ext.asig, ra: S.ext.ra, evaluacion: S.ext.evaluacion,
   ficha: Object.fromEntries(BLOQUES.map(b => [b, S.ficha[b].map(it => ({...it, texto_final: quedan(it) ? textoFinal(it) : null}))])), pendiente: S.ficha.pendiente,
   preguntas: S.diag ? S.diag.preguntas.map(q => ({id: q.id, bloque: q.bloque, texto: txtPregunta(q), opciones: q.opciones, respuesta: S.resp[q.id] || null})) : [], registro: S.reg, conformidad_mit: !!S.autor.conf, especificacion: especificacion(), guia_texto: S.guia.texto}, null, 2);
 const wordFicha = () => wordDeMarkdown(fichaMd(), {kicker: t('Programa CampusIA UNPHU · UNPHU'), titulo: t('Ficha de rediseño con IA'), subtitulo: `${S.ext.asig.codigo} ${S.ext.asig.nombre} · ${new Date().toLocaleDateString(locale())}`, pie: t('Generado con {0}. La IA propone; el código comprueba las citas; el responsable decide cada punto.', APP_NAME)});
