@@ -547,7 +547,8 @@ fieldset.rd-q{border:1.5px solid var(--linea);margin:0 0 14px;min-width:0}fields
   <div class="card"><h3 data-i18n="s.resp.t">Responsable de la asignatura</h3>
     <div class="grid3"><div class="field"><label for="aNombre" data-i18n="s.nombre">Nombre y apellidos</label><input type="text" id="aNombre" autocomplete="name"></div><div class="field"><label for="aCorreo" data-i18n="s.correo">Correo de la UNPHU</label><input type="text" id="aCorreo" autocomplete="email"></div><div class="field"><label for="aOrcid" data-i18n="s.orcid">ORCID (opcional)</label><input type="text" id="aOrcid" placeholder="0000-0000-0000-0000"></div></div>
     <p class="help" id="orcidInfo" role="status"></p>
-    <label class="fa-chk"><input type="checkbox" id="aConf"> <span data-i18n="s.conf">Soy responsable de esta asignatura, he contestado yo las preguntas y he revisado la ficha. Acepto figurar como coautor de la app y que se publique con licencia MIT.</span></label>
+    <div class="field" style="margin-top:14px"><label for="aCoaut" data-i18n="s.coaut">Otros profesores coautores (opcional)</label><textarea id="aCoaut" rows="3" placeholder="Nombre Apellido Apellido; 0000-0000-0000-0000"></textarea><p class="help" data-i18n="s.coaut.help">Uno por línea: nombre y apellidos y, si lo tiene, su ORCID después de un punto y coma. Los autores de la app serán tú y los profesores que escribas aquí, en este orden.</p></div>
+    <label class="fa-chk"><input type="checkbox" id="aConf"> <span data-i18n="s.conf">Soy responsable de esta asignatura, he contestado yo las preguntas y he revisado la ficha. Acepto figurar como coautor de la app y que se publique con licencia MIT. Los profesores que añado como coautores también lo han aceptado.</span></label>
   </div>
   <div class="card"><h3 data-i18n="Descargar">Descargar</h3><div class="actions" style="margin-top:0"><button class="btn btn-primary" id="btnZip" type="button"><svg class="i"><use href="#i-archive"/></svg><span data-i18n="s.zip">Paquete completo (ZIP)</span></button><button class="btn btn-word" id="btnWord" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="s.word">Ficha en Word</span></button><button class="btn btn-ghost" id="btnSpec" type="button" data-i18n="s.spec">Especificación (.md)</button><button class="btn btn-ghost" id="btnJson" type="button">JSON</button></div>
     <p class="help" data-i18n="s.zip.help">El paquete contiene la ficha en Word, la especificación para construir la app, la ficha en JSON y el texto de la guía.</p></div>
@@ -1389,8 +1390,8 @@ const _T = {
   's.genficha': ['Generate the sheet', 'Gerar a ficha'],
   's.fic.t': ['Your redesign sheet', 'A sua ficha de redesenho'], 's.fic.lede': ['Decide each point: accept, change or discard. Only what you accept or change goes into the final sheet.', 'Decida cada ponto: aceitar, alterar ou descartar. Só o que aceitar ou alterar vai para a ficha final.'],
   's.entr.t': ['Send your sheet', 'Envie a sua ficha'], 's.entr.lede': ['Sign the sheet, download the package and send it to the CampusIA UNPHU programme. The app for your subject will be built from it.', 'Assine a ficha, descarregue o pacote e envie-o ao programa CampusIA UNPHU. Com ele será construída a aplicação da sua disciplina.'],
-  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['UNPHU e-mail', 'E-mail da UNPHU'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'],
-  's.conf': ['I am in charge of this subject, I answered the questions myself and I have reviewed the sheet. I agree to be listed as a co-author of the app and to its publication under the MIT licence.', 'Sou responsável por esta disciplina, respondi eu às perguntas e revi a ficha. Aceito figurar como coautor da app e que seja publicada com licença MIT.'],
+  's.resp.t': ['Person in charge of the subject', 'Responsável da disciplina'], 's.nombre': ['Full name', 'Nome completo'], 's.correo': ['UNPHU e-mail', 'E-mail da UNPHU'], 's.orcid': ['ORCID (optional)', 'ORCID (opcional)'], 's.coaut': ['Other co-author lecturers (optional)', 'Outros docentes coautores (opcional)'], 's.coaut.help': ['One per line: full name and, if they have one, their ORCID after a semicolon. The authors of the app will be you and the lecturers you write here, in this order.', 'Um por linha: nome completo e, se o tiver, o seu ORCID depois de um ponto e vírgula. Os autores da app serão você e os docentes que escrever aqui, por esta ordem.'],
+  's.conf': ['I am in charge of this subject, I answered the questions myself and I have reviewed the sheet. I agree to be listed as a co-author of the app and to its publication under the MIT licence. The lecturers I add as co-authors have also agreed.', 'Sou responsável por esta disciplina, respondi eu às perguntas e revi a ficha. Aceito figurar como coautor da app e que seja publicada com licença MIT. Os docentes que adiciono como coautores também aceitaram.'],
   's.zip': ['Full package (ZIP)', 'Pacote completo (ZIP)'], 's.word': ['Sheet in Word', 'Ficha em Word'], 's.spec': ['Specification (.md)', 'Especificação (.md)'],
   's.zip.help': ['The package contains the sheet in Word, the specification for building the app, the sheet in JSON and the text of the guide.', 'O pacote contém a ficha em Word, a especificação para construir a aplicação, a ficha em JSON e o texto do guia.'],
   's.enviar.t': ['Send to the CampusIA UNPHU programme', 'Enviar ao programa CampusIA UNPHU'], 's.enviar.help': ['Your e-mail will open with the message ready. Attach the ZIP you have just downloaded: the browser cannot attach it for you.', 'O seu e-mail abrirá com a mensagem preparada. Anexe o ZIP que acabou de descarregar: o navegador não o pode anexar por si.'],
@@ -1473,7 +1474,7 @@ const _T = {
   'no estaba entre los propuestos antes de la entrevista': ['was not among those proposed before the interview', 'não estava entre os propostos antes da entrevista'],
   'Decisión': ['Decision', 'Decisão'], 'Aceptar': ['Accept', 'Aceitar'], 'Cambiar': ['Change', 'Alterar'], 'Descartar': ['Discard', 'Descartar'], 'Tu versión': ['Your version', 'A sua versão'],
   'Aún no hay ficha.': ['There is no sheet yet.', 'Ainda não há ficha.'], 'ORCID válido.': ['Valid ORCID.', 'ORCID válido.'], 'El ORCID no es válido: revisa los 16 dígitos.': ['The ORCID is not valid: check the 16 digits.', 'O ORCID não é válido: reveja os 16 dígitos.'],
-  'Decide todos los puntos de la ficha antes de enviarla.': ['Decide every point of the sheet before sending it.', 'Decida todos os pontos da ficha antes de a enviar.'], 'Escribe tu nombre y apellidos.': ['Type your full name.', 'Escreva o seu nome completo.'],
+  'Decide todos los puntos de la ficha antes de enviarla.': ['Decide every point of the sheet before sending it.', 'Decida todos os pontos da ficha antes de a enviar.'], 'Escribe tu nombre y apellidos.': ['Type your full name.', 'Escreva o seu nome completo.'], 'Revisa los coautores: cada línea necesita nombre y apellidos y, si lo pones, un ORCID válido ({0}).': ['Check the co-authors: each line needs a full name and, if given, a valid ORCID ({0}).', 'Reveja os coautores: cada linha precisa de nome completo e, se o indicar, de um ORCID válido ({0}).'], 'Coautor': ['Co-author', 'Coautor'],
   'Marca la casilla de confirmación del responsable.': ['Tick the confirmation box of the person in charge.', 'Marque a caixa de confirmação do responsável.'],
   'pendiente': ['pending', 'pendente'], 'guía': ['guide', 'guia'], 'respuesta': ['answer', 'resposta'], 'sin cita comprobada': ['no checked quote', 'sem citação verificada'], 'redactado por el responsable': ['written by the person in charge', 'redigido pelo responsável'],
   'Sin puntos aceptados.': ['No accepted points.', 'Sem pontos aceites.'], 'Responsable': ['Person in charge', 'Responsável'], 'Nada.': ['Nothing.', 'Nada.'],
@@ -2263,17 +2264,18 @@ $('ficOut').addEventListener('input', e => { if (!e.target.dataset.edit) return;
 
 /* ── pantalla 6: entrega ── */
 function pintaEntrega() {
-  const a = S.autor; $('aNombre').value = a.nombre; $('aCorreo').value = a.correo; $('aOrcid').value = a.orcid; $('aConf').checked = !!a.conf;
+  const a = S.autor; $('aNombre').value = a.nombre; $('aCorreo').value = a.correo; $('aOrcid').value = a.orcid; $('aConf').checked = !!a.conf; $('aCoaut').value = a.coautores || '';
   pintaOrcid(); pintaEnvio(); $('specPrev').textContent = S.ficha ? especificacion() : t('Aún no hay ficha.');
 }
 function pintaOrcid() { const o = S.autor.orcid.trim(); $('orcidInfo').textContent = !o ? '' : orcidOk(o) ? t('ORCID válido.') : t('El ORCID no es válido: revisa los 16 dígitos.'); }
-[['aNombre', 'nombre'], ['aCorreo', 'correo'], ['aOrcid', 'orcid']].forEach(([id, k]) => $(id).addEventListener('input', e => { S.autor[k] = e.target.value; guarda(); if (k === 'orcid') pintaOrcid(); if (S.ficha) $('specPrev').textContent = especificacion(); }));
+[['aNombre', 'nombre'], ['aCorreo', 'correo'], ['aOrcid', 'orcid'], ['aCoaut', 'coautores']].forEach(([id, k]) => $(id).addEventListener('input', e => { S.autor[k] = e.target.value; guarda(); if (k === 'orcid') pintaOrcid(); if (S.ficha) $('specPrev').textContent = especificacion(); }));
 $('aConf').onchange = e => { S.autor.conf = e.target.checked; guarda(); };
 function listo() {
   if (!S.ficha) return t('Aún no hay ficha.');
   if (itemsFicha().some(({it}) => !it.dec)) return t('Decide todos los puntos de la ficha antes de enviarla.');
   if (wc(S.autor.nombre) < 2) return t('Escribe tu nombre y apellidos.');
   if (S.autor.orcid.trim() && !orcidOk(S.autor.orcid)) return t('El ORCID no es válido: revisa los 16 dígitos.');
+  { const mal = coautores().find(c => wc(c.nombre) < 2 || (c.orcid && !orcidOk(c.orcid))); if (mal) return t('Revisa los coautores: cada línea necesita nombre y apellidos y, si lo pones, un ORCID válido ({0}).', mal.nombre || '—'); }
   if (!S.autor.conf) return t('Marca la casilla de confirmación del responsable.');
   return true;
 }
@@ -2314,7 +2316,7 @@ ${t('Construye con la skill forja-app-builder, en modo asignatura, la app de la 
 
 ## ${t('Responsable y coautoría')}
 - ${S.autor.nombre || t('pendiente')}${S.autor.correo ? ', ' + S.autor.correo : ''} · ORCID ${orcidTxt()}
-- ${S.autor.conf ? t('Conformidad con la licencia MIT y con la coautoría: confirmada por el responsable.') : t('Conformidad con la licencia MIT: pendiente de confirmar.')}
+${coautores().map(c => `- ${t('Coautor')}: ${c.nombre} · ORCID ${c.orcid || t('pendiente')}\n`).join('')}- ${S.autor.conf ? t('Conformidad con la licencia MIT y con la coautoría: confirmada por el responsable.') : t('Conformidad con la licencia MIT: pendiente de confirmar.')}
 
 ${seccionesFicha()}
 
@@ -2334,7 +2336,8 @@ ${S.ficha.pendiente.length ? S.ficha.pendiente.map(x => '- ' + x).join('\n') : '
 - ${t('Todo contenido técnico o profesional generado se marca «pendiente de revisión» hasta que lo revise el responsable.')}
 `;
 }
-const fichaJson = () => JSON.stringify({formato: 'redisenia/1', app: APP_NAME, idioma: LANG, fecha: new Date().toISOString(), responsable: S.autor, asignatura: S.ext.asig, ra: S.ext.ra, evaluacion: S.ext.evaluacion,
+const coautores = () => (S.autor.coautores || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [n, o = ''] = l.split(';').map(x => x.trim()); return {nombre: n, orcid: o.replace(/^https?:\/\/orcid\.org\//, '')}; });
+const fichaJson = () => JSON.stringify({formato: 'redisenia/1', app: APP_NAME, idioma: LANG, fecha: new Date().toISOString(), responsable: {...S.autor, coautores: coautores()}, asignatura: S.ext.asig, ra: S.ext.ra, evaluacion: S.ext.evaluacion,
   ficha: Object.fromEntries(BLOQUES.map(b => [b, S.ficha[b].map(it => ({...it, texto_final: quedan(it) ? textoFinal(it) : null}))])), pendiente: S.ficha.pendiente,
   preguntas: S.diag ? S.diag.preguntas.map(q => ({id: q.id, bloque: q.bloque, texto: txtPregunta(q), opciones: q.opciones, respuesta: S.resp[q.id] || null})) : [], registro: S.reg, conformidad_mit: !!S.autor.conf, especificacion: especificacion(), guia_texto: S.guia.texto}, null, 2);
 const wordFicha = () => wordDeMarkdown(fichaMd(), {kicker: t('Programa CampusIA UNPHU · UNPHU'), titulo: t('Ficha de rediseño con IA'), subtitulo: `${S.ext.asig.codigo} ${S.ext.asig.nombre} · ${new Date().toLocaleDateString(locale())}`, pie: t('Generado con {0}. La IA propone; el código comprueba las citas; el responsable decide cada punto.', APP_NAME)});
